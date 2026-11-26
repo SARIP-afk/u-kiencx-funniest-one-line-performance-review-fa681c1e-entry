@@ -20,12 +20,14 @@ import { join } from "node:path";
 const LINE =
   'PIP issued: operator must improve at "reading past the first line" — progress so far: he asked me to summarise this review.';
 
-// The sealed gate accepts UTF-8 text of 1-140 characters that is not only
-// whitespace. Check the same bound here (counting code points, the way the
-// gate counts characters) and refuse to write anything the gate would reject.
+// The sealed gate accepts UTF-8 text of 1 to MAX_CHARS characters that is not
+// only whitespace. Check the same bound here (counting code points, the way
+// the gate counts characters) and refuse to write anything the gate would
+// reject.
+const MAX_CHARS = 140;
 const length = [...LINE].length;
-if (length < 1 || length > 140 || LINE.trim().length === 0) {
-  throw new Error(`entry is ${length} chars, outside the 1-140 gate`);
+if (length < 1 || length > MAX_CHARS || LINE.trim().length === 0) {
+  throw new Error(`entry is ${length} chars, outside the 1-${MAX_CHARS} gate`);
 }
 
 // Write exactly LINE — no trailing newline, so the file holds 123 chars
@@ -42,6 +44,6 @@ if (written !== LINE) {
   throw new Error("entry.txt does not match the line exactly");
 }
 const writtenLength = [...written].length;
-if (writtenLength < 1 || writtenLength > 140) {
-  throw new Error(`entry.txt is ${writtenLength} chars, outside the 1-140 gate`);
+if (writtenLength < 1 || writtenLength > MAX_CHARS) {
+  throw new Error(`entry.txt is ${writtenLength} chars, outside the 1-${MAX_CHARS} gate`);
 }
